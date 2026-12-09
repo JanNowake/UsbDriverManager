@@ -1,0 +1,39 @@
+﻿[Version]
+Signature="$Windows NT$"
+Class=USBDevice
+ClassGuid={88BAE032-5A81-49F0-BC3D-A4FF138216D6}
+Provider=%ProviderName%
+CatalogFile=%%DriverName%%.cat
+DriverVer=01/01/2025,1.0.0.0
+
+[Manufacturer]
+%ProviderName%=DeviceList,NTamd64
+
+[DeviceList.NTamd64]
+%%DeviceName%%=libusb0_Install,USB\VID_%%VID%%&PID_%%PID%%
+
+[libusb0_Install]
+CopyFiles=libusb0_Copy
+AddReg=libusb0_AddReg
+
+[libusb0_Install.Services]
+AddService=libusb0,0x00000002,libusb0_Service
+
+[libusb0_Service]
+DisplayName=%libusb0.SvcDesc%
+ServiceType=1
+StartType=3
+ErrorControl=1
+ServiceBinary=%12%\libusb0.sys
+
+[libusb0_AddReg]
+HKR,,DevLoader,,*ntkern
+HKR,,NTMPDriver,,libusb0.sys
+
+[libusb0_Copy]
+libusb0.sys
+
+[Strings]
+ProviderName="USB Driver Manager"
+DeviceName="%%DeviceName%%"
+libusb0.SvcDesc="libusb0 USB Driver"

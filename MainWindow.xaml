@@ -1,0 +1,110 @@
+﻿<Window x:Class="UsbDriverManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="USB驱动管理器" Height="650" Width="1300"
+        Icon="app.ico"> <!-- 设置窗口左上角图标 -->
+    <Window.Resources>
+        <Color x:Key="SolidColorBrushColor1">#FFC11717</Color>
+        <Color x:Key="SolidColorBrushColor2">#FF98F198</Color>
+        <Color x:Key="SolidColorBrushColor3">#FFCCF1E6</Color>
+    </Window.Resources>
+
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="5" />
+            <RowDefinition Height="150" MinHeight="50" MaxHeight="400" />
+        </Grid.RowDefinitions>
+
+        <Viewbox Grid.Row="0" Stretch="Uniform" StretchDirection="DownOnly" Margin="0,0,0,10" HorizontalAlignment="Left">
+            <StackPanel Orientation="Horizontal">
+                <Button x:Name="BtnRefreshUsb" Content="刷新USB设备" Click="BtnRefreshUsb_Click" Width="100" Margin="0,0,10,0" Padding="5,2">
+                    <Button.Background>
+                        <SolidColorBrush Color="{DynamicResource SolidColorBrushColor3}"/>
+                    </Button.Background>
+                </Button>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Label Content="选择驱动：" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="CbxDriverSelect" Width="150" VerticalAlignment="Center" SelectionChanged="CbxDriverSelect_SelectionChanged"
+                              Background="Transparent" BorderThickness="0" Padding="5,2" BorderBrush="Transparent"/>
+                </StackPanel>
+
+                <Button x:Name="BtnScanLocalDriver" Content="扫描本地驱动" Click="BtnScanLocalDriver_Click" Margin="0,0,10,0" Padding="10,2"/>
+
+                <Button x:Name="BtnSwitchDriver" Content="一键切换驱动" Margin="0,0,10,0" Click="BtnSwitchDriver_Click" Padding="10,2">
+                    <Button.Background>
+                        <SolidColorBrush Color="{DynamicResource SolidColorBrushColor2}"/>
+                    </Button.Background>
+                </Button>
+
+                <Button x:Name="BtnRollback" Content="回滚驱动" Click="BtnRollback_Click" Margin="0,0,20,0" Padding="10,2"/>
+
+                <!-- 官网 & 手动下载 -->
+                <Button x:Name="BtnDownloadDriver" Content="官网下载驱动" Click="BtnDownloadDriver_Click" Margin="0,0,10,0" Padding="10,2">
+                    <Button.Background>
+                        <SolidColorBrush Color="{DynamicResource SolidColorBrushColor3}"/>
+                    </Button.Background>
+                </Button>
+
+                <Button x:Name="BtnOpenDownloader" Content="手动下载管理器" Click="BtnOpenDownloader_Click" Margin="0,0,10,0" Padding="10,2" Background="#FFF0F8FF"/>
+
+                <Button x:Name="BtnInstallDriver" Content="安装本地文件" Click="BtnInstallDriver_Click" Margin="0,0,10,0" Padding="10,2">
+                    <Button.Background>
+                        <SolidColorBrush Color="{DynamicResource SolidColorBrushColor3}"/>
+                    </Button.Background>
+                </Button>
+
+                <StackPanel Orientation="Horizontal" Margin="0,0,10,0" VerticalAlignment="Center">
+                    <Label Content="选择卸载：" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                    <ComboBox x:Name="CbxUninstallSelect" Width="150" VerticalAlignment="Center"
+                              Background="Transparent" BorderThickness="0" Padding="5,2">
+                        <ComboBox.ItemContainerStyle>
+                            <Style TargetType="ComboBoxItem">
+                                <Setter Property="Foreground" Value="{Binding DisplayColor}" />
+                            </Style>
+                        </ComboBox.ItemContainerStyle>
+                    </ComboBox>
+                </StackPanel>
+
+                <Button x:Name="BtnUninstallDriver" Content="卸载驱动" Click="BtnUninstallDriver_Click" Padding="10,2">
+                    <Button.Background>
+                        <SolidColorBrush Color="{DynamicResource SolidColorBrushColor1}"/>
+                    </Button.Background>
+                </Button>
+            </StackPanel>
+        </Viewbox>
+
+        <ProgressBar x:Name="DownloadProgressBar" Grid.Row="1" Height="10" Margin="0,0,0,10" Visibility="Collapsed" Foreground="#FF98F198" />
+
+        <DataGrid x:Name="DgUsbList" Grid.Row="2"
+                  AutoGenerateColumns="False" IsReadOnly="True" SelectionMode="Single" Margin="0,0,0,5">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="VID" Binding="{Binding Vid, StringFormat=X4}" Width="70" />
+                <DataGridTextColumn Header="PID" Binding="{Binding Pid, StringFormat=X4}" Width="70" />
+                <DataGridTextColumn Header="设备名称" Binding="{Binding DeviceName}" Width="200" />
+                <DataGridTextColumn Header="当前驱动" Binding="{Binding CurrentDriverName}" Width="150" />
+                <DataGridTextColumn Header="驱动版本" Binding="{Binding DriverVersion}" Width="100" />
+                <DataGridTextColumn Header="驱动日期" Binding="{Binding DriverDate}" Width="100" />
+                <DataGridTextColumn Header="安装日期" Binding="{Binding InstallDate}" Width="100" />
+                <DataGridTextColumn Header="发布者" Binding="{Binding UsbSpeed}" Width="140" />
+                <DataGridTextColumn Header="实例ID" Binding="{Binding InstanceId}" Width="*" />
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <GridSplitter Grid.Row="3" Height="5" HorizontalAlignment="Stretch" Background="#DDDDDD" ShowsPreview="True" />
+
+        <Grid Grid.Row="4" Margin="0,2,0,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+            <Label Content="操作日志：" VerticalAlignment="Center" FontWeight="Bold" Foreground="Gray" />
+            <TextBox x:Name="TxtLog" Grid.Row="1" Margin="0,2,0,0" 
+                     IsReadOnly="True" VerticalScrollBarVisibility="Auto" TextWrapping="Wrap" 
+                     Background="#F9F9F9" BorderBrush="#CCCCCC" />
+        </Grid>
+    </Grid>
+</Window>

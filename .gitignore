@@ -1,0 +1,23 @@
+# 编译输出
+bin/
+obj/
+*.user
+*.suo
+
+# Visual Studio 缓存
+.vs/
+
+# 用户本地缓存（绝对不要上传，防止泄露或导致仓库过大）
+DriverCache/
+snapshot/
+LibWdiTemp/
+
+# 系统文件
+.DS_Store
+Thumbs.db
+
+# 发布文件夹 (如果你在项目里直接生成了发布文件夹)
+publish/
+
+#实验驱动文件夹
+GenericDrivers/

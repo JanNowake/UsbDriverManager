@@ -1,0 +1,89 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- ================== 项目基础与编译属性配置 ================== -->
+	<PropertyGroup>
+		<!-- 指定输出类型为 Windows 可执行文件（不显示控制台黑框） -->
+		<OutputType>WinExe</OutputType>
+
+		<!-- 指定目标框架为 .NET 8，且仅限 Windows 平台 -->
+		<TargetFramework>net8.0-windows</TargetFramework>
+
+		<!-- 启用 WPF (Windows Presentation Foundation) UI 框架支持 -->
+		<UseWPF>true</UseWPF>
+
+		<!-- 抑制目标框架 (TFM) 支持相关的构建警告（通常由某些第三方库引起） -->
+		<SuppressTfmSupportBuildWarnings>true</SuppressTfmSupportBuildWarnings>
+
+		<!-- 全局禁用可空引用类型（代码内部已通过 #nullable enable 局部开启） -->
+		<Nullable>disable</Nullable>
+		<!-- 指定应用程序的 exe 图标 -->
+		<ApplicationIcon>app.ico</ApplicationIcon>
+	</PropertyGroup>
+
+	<!-- ================== 单文件独立发布配置 (关键) ================== -->
+	<PropertyGroup>
+		<!-- 指定目标运行时架构：64位 Windows（发布单文件必须明确指定架构） -->
+		<!-- RuntimeIdentifier>win-x64</RuntimeIdentifier -->
+
+		<!-- 开启单文件打包：把所有依赖的 dll 合并成一个 exe -->
+		<!-- PublishSingleFile>true</PublishSingleFile -->
+
+		<!-- 自包含部署：将 .NET 8 运行时打包进去，用户电脑无需预装 .NET -->
+		<SelfContained>true</SelfContained>
+
+		<!-- 核心配置：强制将原生库（如 WPF 底层依赖、LibWdi等）嵌入到 exe 中。
+		     运行时系统会自动将其提取到临时目录 (%Temp%) 中以便 P/Invoke 调用。 -->
+		<!-- IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract -->
+
+		<!-- 启用单文件压缩，大幅度减小最终生成的 exe 体积 -->
+		<!-- EnableCompressionInSingleFile>true</EnableCompressionInSingleFile -->
+
+		<!-- 取消生成调试符号文件（.pdb），保持最终发布目录的干净清爽 -->
+		<DebugType>None</DebugType>
+	</PropertyGroup>
+
+	<!-- ================== 文件与文件夹排除配置 ================== -->
+	<ItemGroup>
+		<!-- 排除 GenericDrivers 文件夹及其内部的所有内容。
+		     因为已经移除了“内置驱动”切换功能，这些文件不再需要参与编译、打包或输出。 -->
+		<Compile Remove="GenericDrivers\**" />
+		<EmbeddedResource Remove="GenericDrivers\**" />
+		<None Remove="GenericDrivers\**" />
+		<Page Remove="GenericDrivers\**" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- 移除默认的 drivers.json 处理方式，因为下面会单独定义它的输出规则 -->
+		<None Remove="app.ico" />
+	</ItemGroup>
+
+	<!-- ================== 文件夹包含项 ================== -->
+	<ItemGroup>
+		<!-- 在项目中声明 LibWdi 文件夹（用于存放 libwdi.dll 等底层依赖） -->
+		<Folder Include="LibWdi\" />
+	</ItemGroup>
+
+	<!-- ================== 资源文件输出配置 ================== -->
+
+	<!-- ================== NuGet 依赖包配置 ================== -->
+	<ItemGroup>
+		<!-- 引入 Downloader 库，用于实现手动下载管理器的多线程、断点续传下载功能 -->
+		<PackageReference Include="Downloader" Version="7.1.0" />
+	</ItemGroup>
+	<ItemGroup>
+	  <Resource Include="app.ico" />
+	</ItemGroup>
+
+	<!-- ================== 原生依赖输出配置 ================== -->
+	<ItemGroup>
+		<!-- 配置 libwdi.dll：如果源文件比输出目录中的新，则复制过去。
+		     因为 C# 的 P/Invoke 机制需要该物理文件存在于同级目录（或特定路径）才能调用。 -->
+		<None Update="Drivers\drivers.json">
+		  <CopyToOutputDirectory>Always</CopyToOutputDirectory>
+		</None>
+		<None Update="LibWdi\libwdi.dll">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+</Project>

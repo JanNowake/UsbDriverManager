@@ -1,0 +1,38 @@
+﻿<Window x:Class="UsbDriverManager.DownloaderWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="手动下载管理器" Height="350" Width="600" WindowStartupLocation="CenterOwner" ResizeMode="NoResize"
+        Icon="app.ico"> <!-- 设置窗口左上角图标 -->
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <Label Grid.Row="0" Content="请输入下载直链（支持动态无后缀地址，如带 Token 链接）：" FontWeight="Bold" Margin="0,0,0,5"/>
+        <TextBox x:Name="TxtUrl" Grid.Row="1" Height="30" VerticalContentAlignment="Center" Margin="0,0,0,10"/>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Margin="0,0,0,10">
+            <Label Content="保存目录：" VerticalAlignment="Center"/>
+            <TextBox x:Name="TxtSavePath" Width="380" Height="25" IsReadOnly="True" VerticalContentAlignment="Center" Background="#F0F0F0"/>
+            <Button Content="选择..." Click="BtnSelectPath_Click" Width="60" Margin="10,0,0,0"/>
+        </StackPanel>
+
+        <!-- 状态日志区 -->
+        <TextBox x:Name="TxtLog" Grid.Row="3" IsReadOnly="True" VerticalScrollBarVisibility="Auto" 
+                 TextWrapping="Wrap" Background="#F9F9F9" BorderBrush="#CCCCCC" Margin="0,0,0,10"/>
+
+        <!-- 进度条与按钮 -->
+        <Grid Grid.Row="4">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            <ProgressBar x:Name="PbDownload" Grid.Column="0" Height="20" VerticalAlignment="Center" Foreground="#FF98F198" Margin="0,0,10,0"/>
+            <Button x:Name="BtnStartDownload" Grid.Column="1" Content="开始下载" Click="BtnStartDownload_Click" Width="100" Height="30" Background="#FFCCF1E6"/>
+        </Grid>
+    </Grid>
+</Window>

@@ -1,0 +1,65 @@
+;
+[Version]
+Signature           = "$Windows NT$"
+Class               = Net
+ClassGUID           = {4d36e972-e325-11ce-bfc1-08002be10318}
+Provider            = %Lenovo%
+DriverVer           = 07/24/2011,2.0000.0.0
+CatalogFile         = Tethering_RNDIS.cat
+
+[Manufacturer]
+%Lenovo%         = RndisDevices, NTx86.5.1, ntamd64.5.1
+
+[RndisDevices]
+;win2k is not supported, if want to do so, refer to ActiveSync::WceRndis.inf
+
+; Windows XP specific sections -----------------------------------
+[RndisDevices.NTx86.5.1]
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_0e8d&PID_2004
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_0e8d&PID_2005
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_0e8d&PID_2005&MI_00
+; Lenovo 65xx without adb(exp)
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_17EF&PID_7436
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_2006&PID_0003
+; Lenovo 65xx with adb(exp)
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_17EF&PID_7437&MI_00
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_2006&PID_0004
+
+
+
+[RndisDevices.ntamd64.5.1]
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_0e8d&PID_2004
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_0e8d&PID_2005
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_0e8d&PID_2005&MI_00
+; Lenovo 65xx without adb(exp)
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_17EF&PID_7436
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_2006&PID_0003
+; Lenovo 65xx with adb(exp)
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_17EF&PID_7437&MI_00
+%LenovoDevice%    = RNDIS.NT.5.1, USB\VID_2006&PID_0004
+
+;@@@ This is the common setting for setup
+[ControlFlags]
+ExcludeFromSelect   = *
+
+; DDInstall section
+; References the in-build Netrndis.inf
+[RNDIS.NT.5.1]
+Characteristics = 0x84   ; NCF_PHYSICAL + NCF_HAS_UI
+BusType         = 15
+; NEVER REMOVE THE FOLLOWING REFERENCE FOR NETRNDIS.INF
+include         = netrndis.inf
+needs           = Usb_Rndis.ndi
+
+[RNDIS.NT.5.1.Services]
+include     = netrndis.inf
+needs       = Usb_Rndis.ndi.Services
+
+; No sys copyfiles - the sys files are already in-build 
+; (part of the operating system).
+
+[Strings]
+ServiceDisplayName    = "USB Remote NDIS Network Device Driver"
+Lenovo              = "Lenovo Inc."
+LenovoDevice        = "USB Ethernet-RNDIS"
+SourceDisk            = "Ethernet-RNDIS Driver Install Disk"
