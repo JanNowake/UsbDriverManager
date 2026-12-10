@@ -17,7 +17,8 @@
 
 ## 🛠️ 编译说明
 - 开发环境：Visual Studio 2026 / .NET 8 SDK
-- 依赖项：`libwdi.dll` (用于特殊模式下安装 WinUSB 驱动)
+- 依赖项：'libwdi.dll'(1.5.1) - [Pete Batard] -"https://github.com/pbatard/libwdi" (用于特殊模式下安装 WinUSB 驱动，采用了动态链接（DLL）方式, 采用LGPL v3 许可证)
+- 其它开源库：'Downloader'（7.1.0）- [Behzad Khosravifar] - "https://github.com/bezzad/Downloader"（用于实现多线程下载功能，采用 MIT 许可证）。
 - 语言 ：C# （.NET 8）
 
 ## 📄 开源协议
