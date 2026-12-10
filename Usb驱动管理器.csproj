@@ -40,6 +40,9 @@
 
 		<!-- 取消生成调试符号文件（.pdb），保持最终发布目录的干净清爽 -->
 		<DebugType>None</DebugType>
+		
+		<!-- 原生 C++ 库合并进EXE文件-->
+		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
 	</PropertyGroup>
 
 	<!-- ================== 文件与文件夹排除配置 ================== -->
@@ -56,12 +59,20 @@
 		<!-- 移除默认的 drivers.json 处理方式，因为下面会单独定义它的输出规则 -->
 		<None Remove="app.ico" />
 	</ItemGroup>
+	
+	<!-- 关键：将此文件排除在单文件打包之外 -->
+	<ItemGroup>
+		<None Update="LibWdi\libwdi.dll">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<ExcludeFromSingleFile>true</ExcludeFromSingleFile>
+		</None>
+	</ItemGroup>
 
 	<!-- ================== 文件夹包含项 ================== -->
-	<ItemGroup>
+	<!-- ItemGroup -->
 		<!-- 在项目中声明 LibWdi 文件夹（用于存放 libwdi.dll 等底层依赖） -->
-		<Folder Include="LibWdi\" />
-	</ItemGroup>
+	<!-- Folder Include="LibWdi\" / -->
+	<!-- /ItemGroup -->
 
 	<!-- ================== 资源文件输出配置 ================== -->
 
